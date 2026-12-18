@@ -219,4 +219,4 @@ Federal del Derecho de Autor; es la interpretación del autor, no asesoría lega
 **Benjamín Esponda García**, abogado corporativo mexicano que construye con IA.
 [pivotek.mx](https://pivotek.mx) · [github.com/BEG-lag](https://github.com/BEG-lag)
 
-Relacionado: [leyes-mx](https://github.com/BEG-lag/leyes-mx) (36 leyes federales como código, cada reforma un commit).
+Relacionado: [leyes-mx](https://github.com/BEG-lag/leyes-mx) (318 leyes federales como código, cada reforma un commit).

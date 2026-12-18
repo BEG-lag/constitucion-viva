@@ -218,4 +218,4 @@ Federal del Derecho de Autor; that is the author's understanding, not legal advi
 **Benjamín Esponda García**, Mexican corporate lawyer who builds with AI.
 [pivotek.mx](https://pivotek.mx) · [github.com/BEG-lag](https://github.com/BEG-lag)
 
-Related: [leyes-mx](https://github.com/BEG-lag/leyes-mx) (36 federal laws as code, every reform a commit).
+Related: [leyes-mx](https://github.com/BEG-lag/leyes-mx) (318 federal laws as code, every reform a commit).
