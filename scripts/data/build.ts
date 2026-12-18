@@ -15,7 +15,7 @@ import { diffWordsWithSpace } from 'diff';
 import { cached, decodeLatin1, ROOT, type CacheEntry } from './http.ts';
 import { articleId, parseByArticle, parseByArticleTotals, parseByTerm, parseCrono } from './diputados.ts';
 import { articles as parseArticles, countWords, current, ensureClone, frontMatter, LEYES_DIR, show, versions } from './leyes.ts';
-import { buildGraph, type LawText } from './graph.ts';
+import { GRAPH_LAWS, buildGraph, type LawText } from './graph.ts';
 import { originalLengths } from './orig1917.ts';
 import { isoFromSpanish } from './html.ts';
 import { KEY_MOMENTS, PRESIDENT_SHORT } from './curated.ts';
@@ -340,9 +340,11 @@ const articlesOut = articleRows.map(({ id, raw: a }) => {
 
 console.log('6/7 citation graph');
 const catalog = readFileSync(join(LEYES_DIR, 'catalog.yml'), 'utf8');
-const groupNames: Record<string, string> = Object.fromEntries([...catalog.matchAll(/^ {2}(\w+): "([^"]+)"$/gm)].map((m): [string, string] => [m[1] ?? '', m[2] ?? '']));
-const catalogLaws = [...catalog.matchAll(/\{key: (\w+), slug: (\w+), group: (\w+)/g)].map((m) => ({ slug: m[2] ?? '', group: m[3] ?? '' }));
-assert(catalogLaws.length === 36, `leyes-mx catalog has 36 laws (${catalogLaws.length})`);
+const catalogLaws = [...catalog.matchAll(/\{key: (\w+), slug: (\w+), group: (\w+)/g)].map((m) => ({ slug: m[2] ?? '', group: m[3] ?? '' })).filter((l) => GRAPH_LAWS.includes(l.slug));
+const missingLaws = GRAPH_LAWS.filter((slug) => !catalogLaws.some((l) => l.slug === slug));
+assert(missingLaws.length === 0, `leyes-mx has the ${GRAPH_LAWS.length} laws of the graph (missing: ${missingLaws.join(', ') || 'none'})`);
+const usedGroups = new Set(catalogLaws.map((l) => l.group));
+const groupNames: Record<string, string> = Object.fromEntries([...catalog.matchAll(/^ {2}(\w+): "([^"]+)"$/gm)].map((m): [string, string] => [m[1] ?? '', m[2] ?? '']).filter(([group]) => usedGroups.has(group)));
 const laws: (LawText & { group: string; words: number; published: string; lastReform: string | null })[] = catalogLaws.map((c) => {
   const md = current(c.slug);
   const fm = frontMatter(md);
