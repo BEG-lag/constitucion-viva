@@ -38,6 +38,7 @@ export function initMachine(ctx: Ctx): void {
   const decreeMonths = c.decrees.map((d) => ({ n: d.n, i: monthIndex(d.date) }));
   let index = maxIndex;
   let playing = false;
+  let touched = false; // the reader used the controls: never start playing over them
   let timer = 0;
 
   // ---- layout
@@ -218,12 +219,26 @@ export function initMachine(ctx: Ctx): void {
       setIndex(index + stepMonths);
     }, every);
   };
-  play.addEventListener('click', () => (playing ? stop() : start()));
+  play.addEventListener('click', () => {
+    touched = true;
+    if (playing) stop();
+    else start();
+  });
+  // Also when the value does not change (End at the end): that fires no "input".
+  for (const type of ['pointerdown', 'keydown'] as const) {
+    range.addEventListener(type, (e) => {
+      if (e instanceof KeyboardEvent && e.key === 'Tab') return;
+      touched = true;
+      stop();
+    });
+  }
   range.addEventListener('input', () => {
+    touched = true;
     stop();
     setIndex(Number(range.value));
   });
   const jump = (dir: 1 | -1) => {
+    touched = true;
     stop();
     const target = dir === 1 ? decreeMonths.find((d) => d.i > index) : [...decreeMonths].reverse().find((d) => d.i < index);
     if (target) setIndex(target.i);
@@ -264,6 +279,7 @@ export function initMachine(ctx: Ctx): void {
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           io.disconnect();
+          if (touched) return;
           setIndex(0, false);
           start();
         }
