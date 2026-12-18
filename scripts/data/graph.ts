@@ -1,5 +1,5 @@
 /**
- * Citation graph between the 36 instruments in leyes-mx.
+ * Citation graph between 36 of the laws in leyes-mx (GRAPH_LAWS).
  *
  * Rules (documented in docs/metodo.md):
  *  1. Only the body of each law is read (everything before its first
@@ -27,6 +27,17 @@ export interface LawText {
   abbreviation: string;
   articles: Map<string, string>;
 }
+
+/**
+ * The laws in the graph. leyes-mx has many more; this is the set the piece was designed and
+ * written for ("how 36 federal laws cite each other"), so it does not grow with the catalog.
+ */
+export const GRAPH_LAWS: readonly string[] = [
+  'cpeum', 'lse', 'lsh', 'lepecfe', 'lepepm', 'lcne', 'lpte', 'lbio', 'lgeo', 'lih', 'lansi',
+  'lmin', 'lan', 'lgag', 'lgeepa', 'lagra', 'ccom', 'lgsm', 'lgtoc', 'lie', 'lfce', 'lfpc',
+  'lfda', 'lfppi', 'lfpdppp', 'lft', 'ccf', 'lamp', 'cnpcf', 'loapf', 'lfpa', 'lgra', 'cff',
+  'lisr', 'cpf', 'cnpp',
+];
 
 /** Extra names under which a law is cited. Every alias is unambiguous inside this corpus. */
 export const ALIASES: Record<string, string[]> = {
